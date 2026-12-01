@@ -1,0 +1,1226 @@
+{
+  "metadata": {
+    "id": "traffic-cart-v1",
+    "algorithm": "CART regression tree; split thresholds fitted from data",
+    "data_origin": "Synthetic simplified single-intersection queue simulation, not real traffic measurements or game rollouts",
+    "target": "min(queue_after_12_seconds / 20, 1)",
+    "prediction_kind": "normalized future queue index, not a calibrated congestion probability",
+    "horizon_seconds": 12,
+    "queue_scale": 20,
+    "feature_names": [
+      "queue",
+      "arrivalRate",
+      "capacity",
+      "meanWait",
+      "hour"
+    ],
+    "feature_units": {
+      "queue": "vehicles within the local junction",
+      "arrivalRate": "vehicles/second",
+      "capacity": "vehicles/second while green",
+      "meanWait": "seconds",
+      "hour": "game time 0..24"
+    },
+    "training_ranges": {
+      "queue": [
+        0,
+        24
+      ],
+      "arrivalRate": [
+        0.026,
+        2.73
+      ],
+      "capacity": [
+        0.65,
+        2.1
+      ],
+      "meanWait": [
+        0,
+        90
+      ],
+      "hour": [
+        0,
+        24
+      ]
+    },
+    "train_samples": 5760,
+    "validation_samples": 1440,
+    "test_samples": 1920,
+    "max_depth": 8,
+    "nodes": 233,
+    "test_mae": 0.092039,
+    "baseline_mae": 0.175521,
+    "test_accuracy": 0.882292,
+    "baseline_accuracy": 0.794792,
+    "limits": [
+      "Single aggregate queue, fixed 50% mean green service, stationary short-term arrivals",
+      "No geometry, pedestrian model, accidents or lane-changing in training",
+      "Game supplies a city-wide approximate arrival rate; local forecast is illustrative",
+      "No measured claim of reduced congestion in the actual game"
+    ]
+  },
+  "tree": {
+    "value": 0.599487847,
+    "samples": 5760,
+    "feature": 0,
+    "threshold": 11.5,
+    "left": {
+      "value": 0.362616321,
+      "samples": 2794,
+      "feature": 1,
+      "threshold": 1.103292505,
+      "left": {
+        "value": 0.259534777,
+        "samples": 2171,
+        "feature": 0,
+        "threshold": 7.5,
+        "left": {
+          "value": 0.182087447,
+          "samples": 1418,
+          "feature": 1,
+          "threshold": 0.588060212,
+          "left": {
+            "value": 0.10861678,
+            "samples": 882,
+            "feature": 2,
+            "threshold": 1.008147323,
+            "left": {
+              "value": 0.168025078,
+              "samples": 319,
+              "feature": 1,
+              "threshold": 0.292861407,
+              "left": {
+                "value": 0.106140351,
+                "samples": 171,
+                "feature": 0,
+                "threshold": 4.5,
+                "left": {
+                  "value": 0.048958333,
+                  "samples": 96,
+                  "feature": 1,
+                  "threshold": 0.198432293,
+                  "left": {
+                    "value": 0.02734375,
+                    "samples": 64
+                  },
+                  "right": {
+                    "value": 0.0921875,
+                    "samples": 32
+                  }
+                },
+                "right": {
+                  "value": 0.179333333,
+                  "samples": 75,
+                  "feature": 2,
+                  "threshold": 0.842630024,
+                  "left": {
+                    "value": 0.212790698,
+                    "samples": 43
+                  },
+                  "right": {
+                    "value": 0.134375,
+                    "samples": 32
+                  }
+                }
+              },
+              "right": {
+                "value": 0.239527027,
+                "samples": 148,
+                "feature": 0,
+                "threshold": 3.5,
+                "left": {
+                  "value": 0.159090909,
+                  "samples": 66,
+                  "feature": 1,
+                  "threshold": 0.423570335,
+                  "left": {
+                    "value": 0.119117647,
+                    "samples": 34
+                  },
+                  "right": {
+                    "value": 0.2015625,
+                    "samples": 32
+                  }
+                },
+                "right": {
+                  "value": 0.304268293,
+                  "samples": 82,
+                  "feature": 2,
+                  "threshold": 0.821804178,
+                  "left": {
+                    "value": 0.348684211,
+                    "samples": 38
+                  },
+                  "right": {
+                    "value": 0.265909091,
+                    "samples": 44
+                  }
+                }
+              }
+            },
+            "right": {
+              "value": 0.074955595,
+              "samples": 563,
+              "feature": 1,
+              "threshold": 0.390349672,
+              "left": {
+                "value": 0.041235632,
+                "samples": 348,
+                "feature": 1,
+                "threshold": 0.201960701,
+                "left": {
+                  "value": 0.022151899,
+                  "samples": 158,
+                  "feature": 2,
+                  "threshold": 1.415548002,
+                  "left": {
+                    "value": 0.034810127,
+                    "samples": 79
+                  },
+                  "right": {
+                    "value": 0.009493671,
+                    "samples": 79
+                  }
+                },
+                "right": {
+                  "value": 0.057105263,
+                  "samples": 190,
+                  "feature": 3,
+                  "threshold": 6.931541655,
+                  "left": {
+                    "value": 0.045806452,
+                    "samples": 155
+                  },
+                  "right": {
+                    "value": 0.107142857,
+                    "samples": 35
+                  }
+                }
+              },
+              "right": {
+                "value": 0.129534884,
+                "samples": 215,
+                "feature": 0,
+                "threshold": 5.5,
+                "left": {
+                  "value": 0.101851852,
+                  "samples": 162,
+                  "feature": 2,
+                  "threshold": 1.763226784,
+                  "left": {
+                    "value": 0.117622951,
+                    "samples": 122
+                  },
+                  "right": {
+                    "value": 0.05375,
+                    "samples": 40
+                  }
+                },
+                "right": {
+                  "value": 0.214150943,
+                  "samples": 53
+                }
+              }
+            }
+          },
+          "right": {
+            "value": 0.302985075,
+            "samples": 536,
+            "feature": 2,
+            "threshold": 1.297531511,
+            "left": {
+              "value": 0.392619048,
+              "samples": 210,
+              "feature": 0,
+              "threshold": 4.5,
+              "left": {
+                "value": 0.331751825,
+                "samples": 137,
+                "feature": 1,
+                "threshold": 0.685917738,
+                "left": {
+                  "value": 0.225757576,
+                  "samples": 33
+                },
+                "right": {
+                  "value": 0.365384615,
+                  "samples": 104,
+                  "feature": 1,
+                  "threshold": 0.920238765,
+                  "left": {
+                    "value": 0.333571429,
+                    "samples": 70
+                  },
+                  "right": {
+                    "value": 0.430882353,
+                    "samples": 34
+                  }
+                }
+              },
+              "right": {
+                "value": 0.506849315,
+                "samples": 73,
+                "feature": 1,
+                "threshold": 0.769837238,
+                "left": {
+                  "value": 0.448684211,
+                  "samples": 38
+                },
+                "right": {
+                  "value": 0.57,
+                  "samples": 35
+                }
+              }
+            },
+            "right": {
+              "value": 0.245245399,
+              "samples": 326,
+              "feature": 0,
+              "threshold": 3.5,
+              "left": {
+                "value": 0.189156627,
+                "samples": 166,
+                "feature": 3,
+                "threshold": 0.709152488,
+                "left": {
+                  "value": 0.152054795,
+                  "samples": 73,
+                  "feature": 2,
+                  "threshold": 1.73604007,
+                  "left": {
+                    "value": 0.107142857,
+                    "samples": 35
+                  },
+                  "right": {
+                    "value": 0.193421053,
+                    "samples": 38
+                  }
+                },
+                "right": {
+                  "value": 0.21827957,
+                  "samples": 93,
+                  "feature": 1,
+                  "threshold": 0.737752512,
+                  "left": {
+                    "value": 0.16969697,
+                    "samples": 33
+                  },
+                  "right": {
+                    "value": 0.245,
+                    "samples": 60
+                  }
+                }
+              },
+              "right": {
+                "value": 0.3034375,
+                "samples": 160,
+                "feature": 1,
+                "threshold": 0.878211004,
+                "left": {
+                  "value": 0.243103448,
+                  "samples": 87,
+                  "feature": 1,
+                  "threshold": 0.710219508,
+                  "left": {
+                    "value": 0.205263158,
+                    "samples": 38
+                  },
+                  "right": {
+                    "value": 0.27244898,
+                    "samples": 49
+                  }
+                },
+                "right": {
+                  "value": 0.375342466,
+                  "samples": 73,
+                  "feature": 2,
+                  "threshold": 1.868428844,
+                  "left": {
+                    "value": 0.435,
+                    "samples": 40
+                  },
+                  "right": {
+                    "value": 0.303030303,
+                    "samples": 33
+                  }
+                }
+              }
+            }
+          }
+        },
+        "right": {
+          "value": 0.405378486,
+          "samples": 753,
+          "feature": 1,
+          "threshold": 0.659132081,
+          "left": {
+            "value": 0.323841699,
+            "samples": 518,
+            "feature": 2,
+            "threshold": 1.314752657,
+            "left": {
+              "value": 0.402302632,
+              "samples": 304,
+              "feature": 1,
+              "threshold": 0.283350769,
+              "left": {
+                "value": 0.303125,
+                "samples": 128,
+                "feature": 2,
+                "threshold": 1.062223111,
+                "left": {
+                  "value": 0.335795455,
+                  "samples": 88,
+                  "feature": 0,
+                  "threshold": 9.5,
+                  "left": {
+                    "value": 0.282051282,
+                    "samples": 39
+                  },
+                  "right": {
+                    "value": 0.378571429,
+                    "samples": 49
+                  }
+                },
+                "right": {
+                  "value": 0.23125,
+                  "samples": 40
+                }
+              },
+              "right": {
+                "value": 0.474431818,
+                "samples": 176,
+                "feature": 2,
+                "threshold": 1.011556165,
+                "left": {
+                  "value": 0.518421053,
+                  "samples": 95,
+                  "feature": 0,
+                  "threshold": 9.5,
+                  "left": {
+                    "value": 0.480612245,
+                    "samples": 49
+                  },
+                  "right": {
+                    "value": 0.558695652,
+                    "samples": 46
+                  }
+                },
+                "right": {
+                  "value": 0.422839506,
+                  "samples": 81,
+                  "feature": 0,
+                  "threshold": 9.5,
+                  "left": {
+                    "value": 0.375609756,
+                    "samples": 41
+                  },
+                  "right": {
+                    "value": 0.47125,
+                    "samples": 40
+                  }
+                }
+              }
+            },
+            "right": {
+              "value": 0.212383178,
+              "samples": 214,
+              "feature": 1,
+              "threshold": 0.397168304,
+              "left": {
+                "value": 0.157786885,
+                "samples": 122,
+                "feature": 0,
+                "threshold": 8.5,
+                "left": {
+                  "value": 0.071052632,
+                  "samples": 38
+                },
+                "right": {
+                  "value": 0.19702381,
+                  "samples": 84,
+                  "feature": 2,
+                  "threshold": 1.668343868,
+                  "left": {
+                    "value": 0.231730769,
+                    "samples": 52
+                  },
+                  "right": {
+                    "value": 0.140625,
+                    "samples": 32
+                  }
+                }
+              },
+              "right": {
+                "value": 0.284782609,
+                "samples": 92,
+                "feature": 0,
+                "threshold": 9.5,
+                "left": {
+                  "value": 0.229761905,
+                  "samples": 42
+                },
+                "right": {
+                  "value": 0.331,
+                  "samples": 50
+                }
+              }
+            }
+          },
+          "right": {
+            "value": 0.585106383,
+            "samples": 235,
+            "feature": 2,
+            "threshold": 1.216479921,
+            "left": {
+              "value": 0.725316456,
+              "samples": 79,
+              "feature": 0,
+              "threshold": 9.5,
+              "left": {
+                "value": 0.644594595,
+                "samples": 37
+              },
+              "right": {
+                "value": 0.796428571,
+                "samples": 42
+              }
+            },
+            "right": {
+              "value": 0.514102564,
+              "samples": 156,
+              "feature": 2,
+              "threshold": 1.646385498,
+              "left": {
+                "value": 0.578787879,
+                "samples": 66,
+                "feature": 1,
+                "threshold": 0.799391314,
+                "left": {
+                  "value": 0.515625,
+                  "samples": 32
+                },
+                "right": {
+                  "value": 0.638235294,
+                  "samples": 34
+                }
+              },
+              "right": {
+                "value": 0.466666667,
+                "samples": 90,
+                "feature": 0,
+                "threshold": 9.5,
+                "left": {
+                  "value": 0.398648649,
+                  "samples": 37
+                },
+                "right": {
+                  "value": 0.514150943,
+                  "samples": 53
+                }
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "value": 0.721829856,
+        "samples": 623,
+        "feature": 1,
+        "threshold": 1.424047676,
+        "left": {
+          "value": 0.584807692,
+          "samples": 260,
+          "feature": 0,
+          "threshold": 7.5,
+          "left": {
+            "value": 0.483128834,
+            "samples": 163,
+            "feature": 2,
+            "threshold": 1.181489056,
+            "left": {
+              "value": 0.636363636,
+              "samples": 33
+            },
+            "right": {
+              "value": 0.444230769,
+              "samples": 130,
+              "feature": 3,
+              "threshold": 2.723011265,
+              "left": {
+                "value": 0.403804348,
+                "samples": 92,
+                "feature": 3,
+                "threshold": 0.876701963,
+                "left": {
+                  "value": 0.3525,
+                  "samples": 40
+                },
+                "right": {
+                  "value": 0.443269231,
+                  "samples": 52
+                }
+              },
+              "right": {
+                "value": 0.542105263,
+                "samples": 38
+              }
+            }
+          },
+          "right": {
+            "value": 0.755670103,
+            "samples": 97,
+            "feature": 2,
+            "threshold": 1.574131532,
+            "left": {
+              "value": 0.841964286,
+              "samples": 56
+            },
+            "right": {
+              "value": 0.637804878,
+              "samples": 41
+            }
+          }
+        },
+        "right": {
+          "value": 0.819972452,
+          "samples": 363,
+          "feature": 0,
+          "threshold": 5.5,
+          "left": {
+            "value": 0.735483871,
+            "samples": 186,
+            "feature": 1,
+            "threshold": 1.793550516,
+            "left": {
+              "value": 0.637362637,
+              "samples": 91,
+              "feature": 4,
+              "threshold": 9.229065347,
+              "left": {
+                "value": 0.72,
+                "samples": 35
+              },
+              "right": {
+                "value": 0.585714286,
+                "samples": 56
+              }
+            },
+            "right": {
+              "value": 0.829473684,
+              "samples": 95,
+              "feature": 1,
+              "threshold": 2.077892784,
+              "left": {
+                "value": 0.782653061,
+                "samples": 49
+              },
+              "right": {
+                "value": 0.879347826,
+                "samples": 46
+              }
+            }
+          },
+          "right": {
+            "value": 0.908757062,
+            "samples": 177,
+            "feature": 1,
+            "threshold": 1.803842237,
+            "left": {
+              "value": 0.853225806,
+              "samples": 93,
+              "feature": 2,
+              "threshold": 1.480435087,
+              "left": {
+                "value": 0.940277778,
+                "samples": 36
+              },
+              "right": {
+                "value": 0.798245614,
+                "samples": 57
+              }
+            },
+            "right": {
+              "value": 0.970238095,
+              "samples": 84,
+              "feature": 0,
+              "threshold": 8.5,
+              "left": {
+                "value": 0.953571429,
+                "samples": 42
+              },
+              "right": {
+                "value": 0.986904762,
+                "samples": 42
+              }
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "value": 0.822623061,
+      "samples": 2966,
+      "feature": 0,
+      "threshold": 15.5,
+      "left": {
+        "value": 0.670584989,
+        "samples": 906,
+        "feature": 1,
+        "threshold": 0.663569443,
+        "left": {
+          "value": 0.527054108,
+          "samples": 499,
+          "feature": 2,
+          "threshold": 1.454248686,
+          "left": {
+            "value": 0.593786982,
+            "samples": 338,
+            "feature": 1,
+            "threshold": 0.391092983,
+            "left": {
+              "value": 0.527,
+              "samples": 200,
+              "feature": 2,
+              "threshold": 0.85478799,
+              "left": {
+                "value": 0.603030303,
+                "samples": 66,
+                "feature": 1,
+                "threshold": 0.219870016,
+                "left": {
+                  "value": 0.564705882,
+                  "samples": 34
+                },
+                "right": {
+                  "value": 0.64375,
+                  "samples": 32
+                }
+              },
+              "right": {
+                "value": 0.489552239,
+                "samples": 134,
+                "feature": 1,
+                "threshold": 0.197460903,
+                "left": {
+                  "value": 0.42890625,
+                  "samples": 64,
+                  "feature": 2,
+                  "threshold": 1.036143736,
+                  "left": {
+                    "value": 0.4625,
+                    "samples": 32
+                  },
+                  "right": {
+                    "value": 0.3953125,
+                    "samples": 32
+                  }
+                },
+                "right": {
+                  "value": 0.545,
+                  "samples": 70,
+                  "feature": 0,
+                  "threshold": 13.5,
+                  "left": {
+                    "value": 0.505263158,
+                    "samples": 38
+                  },
+                  "right": {
+                    "value": 0.5921875,
+                    "samples": 32
+                  }
+                }
+              }
+            },
+            "right": {
+              "value": 0.69057971,
+              "samples": 138,
+              "feature": 3,
+              "threshold": 19.814725594,
+              "left": {
+                "value": 0.664903846,
+                "samples": 104,
+                "feature": 1,
+                "threshold": 0.539655477,
+                "left": {
+                  "value": 0.63245614,
+                  "samples": 57
+                },
+                "right": {
+                  "value": 0.704255319,
+                  "samples": 47
+                }
+              },
+              "right": {
+                "value": 0.769117647,
+                "samples": 34
+              }
+            }
+          },
+          "right": {
+            "value": 0.386956522,
+            "samples": 161,
+            "feature": 1,
+            "threshold": 0.410453987,
+            "left": {
+              "value": 0.304639175,
+              "samples": 97,
+              "feature": 2,
+              "threshold": 1.863774801,
+              "left": {
+                "value": 0.352727273,
+                "samples": 55
+              },
+              "right": {
+                "value": 0.241666667,
+                "samples": 42
+              }
+            },
+            "right": {
+              "value": 0.51171875,
+              "samples": 64,
+              "feature": 2,
+              "threshold": 1.751790783,
+              "left": {
+                "value": 0.5609375,
+                "samples": 32
+              },
+              "right": {
+                "value": 0.4625,
+                "samples": 32
+              }
+            }
+          }
+        },
+        "right": {
+          "value": 0.846560197,
+          "samples": 407,
+          "feature": 1,
+          "threshold": 1.024767314,
+          "left": {
+            "value": 0.743715847,
+            "samples": 183,
+            "feature": 2,
+            "threshold": 1.221492007,
+            "left": {
+              "value": 0.874576271,
+              "samples": 59
+            },
+            "right": {
+              "value": 0.681451613,
+              "samples": 124,
+              "feature": 0,
+              "threshold": 13.5,
+              "left": {
+                "value": 0.62761194,
+                "samples": 67,
+                "feature": 1,
+                "threshold": 0.826674047,
+                "left": {
+                  "value": 0.58125,
+                  "samples": 32
+                },
+                "right": {
+                  "value": 0.67,
+                  "samples": 35
+                }
+              },
+              "right": {
+                "value": 0.744736842,
+                "samples": 57
+              }
+            }
+          },
+          "right": {
+            "value": 0.930580357,
+            "samples": 224,
+            "feature": 1,
+            "threshold": 1.217575389,
+            "left": {
+              "value": 0.8575,
+              "samples": 60
+            },
+            "right": {
+              "value": 0.957317073,
+              "samples": 164,
+              "feature": 0,
+              "threshold": 14.5,
+              "left": {
+                "value": 0.943333333,
+                "samples": 120,
+                "feature": 2,
+                "threshold": 1.718906652,
+                "left": {
+                  "value": 0.965079365,
+                  "samples": 63
+                },
+                "right": {
+                  "value": 0.919298246,
+                  "samples": 57
+                }
+              },
+              "right": {
+                "value": 0.995454545,
+                "samples": 44
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "value": 0.889490291,
+        "samples": 2060,
+        "feature": 1,
+        "threshold": 0.555450391,
+        "left": {
+          "value": 0.807142857,
+          "samples": 980,
+          "feature": 0,
+          "threshold": 20.5,
+          "left": {
+            "value": 0.717836812,
+            "samples": 527,
+            "feature": 2,
+            "threshold": 1.368993109,
+            "left": {
+              "value": 0.784421365,
+              "samples": 337,
+              "feature": 1,
+              "threshold": 0.323142128,
+              "left": {
+                "value": 0.732142857,
+                "samples": 196,
+                "feature": 0,
+                "threshold": 19.5,
+                "left": {
+                  "value": 0.70625,
+                  "samples": 160,
+                  "feature": 2,
+                  "threshold": 0.98310482,
+                  "left": {
+                    "value": 0.7525,
+                    "samples": 80
+                  },
+                  "right": {
+                    "value": 0.66,
+                    "samples": 80
+                  }
+                },
+                "right": {
+                  "value": 0.847222222,
+                  "samples": 36
+                }
+              },
+              "right": {
+                "value": 0.857092199,
+                "samples": 141,
+                "feature": 0,
+                "threshold": 16.5,
+                "left": {
+                  "value": 0.783823529,
+                  "samples": 34
+                },
+                "right": {
+                  "value": 0.880373832,
+                  "samples": 107,
+                  "feature": 2,
+                  "threshold": 1.003875954,
+                  "left": {
+                    "value": 0.913333333,
+                    "samples": 60
+                  },
+                  "right": {
+                    "value": 0.838297872,
+                    "samples": 47
+                  }
+                }
+              }
+            },
+            "right": {
+              "value": 0.599736842,
+              "samples": 190,
+              "feature": 1,
+              "threshold": 0.306481574,
+              "left": {
+                "value": 0.541752577,
+                "samples": 97,
+                "feature": 2,
+                "threshold": 1.781822412,
+                "left": {
+                  "value": 0.586507937,
+                  "samples": 63
+                },
+                "right": {
+                  "value": 0.458823529,
+                  "samples": 34
+                }
+              },
+              "right": {
+                "value": 0.660215054,
+                "samples": 93,
+                "feature": 2,
+                "threshold": 1.838492674,
+                "left": {
+                  "value": 0.715454545,
+                  "samples": 55
+                },
+                "right": {
+                  "value": 0.580263158,
+                  "samples": 38
+                }
+              }
+            }
+          },
+          "right": {
+            "value": 0.911037528,
+            "samples": 453,
+            "feature": 2,
+            "threshold": 1.633206964,
+            "left": {
+              "value": 0.9408,
+              "samples": 375,
+              "feature": 2,
+              "threshold": 1.255715864,
+              "left": {
+                "value": 0.960546875,
+                "samples": 256,
+                "feature": 1,
+                "threshold": 0.172944071,
+                "left": {
+                  "value": 0.914473684,
+                  "samples": 76,
+                  "feature": 0,
+                  "threshold": 22.5,
+                  "left": {
+                    "value": 0.879268293,
+                    "samples": 41
+                  },
+                  "right": {
+                    "value": 0.955714286,
+                    "samples": 35
+                  }
+                },
+                "right": {
+                  "value": 0.98,
+                  "samples": 180,
+                  "feature": 2,
+                  "threshold": 0.957390186,
+                  "left": {
+                    "value": 0.9935,
+                    "samples": 100
+                  },
+                  "right": {
+                    "value": 0.963125,
+                    "samples": 80
+                  }
+                }
+              },
+              "right": {
+                "value": 0.898319328,
+                "samples": 119,
+                "feature": 1,
+                "threshold": 0.341687916,
+                "left": {
+                  "value": 0.842727273,
+                  "samples": 55
+                },
+                "right": {
+                  "value": 0.94609375,
+                  "samples": 64,
+                  "feature": 3,
+                  "threshold": 22.32442095,
+                  "left": {
+                    "value": 0.9640625,
+                    "samples": 32
+                  },
+                  "right": {
+                    "value": 0.928125,
+                    "samples": 32
+                  }
+                }
+              }
+            },
+            "right": {
+              "value": 0.767948718,
+              "samples": 78,
+              "feature": 1,
+              "threshold": 0.359924324,
+              "left": {
+                "value": 0.715909091,
+                "samples": 44
+              },
+              "right": {
+                "value": 0.835294118,
+                "samples": 34
+              }
+            }
+          }
+        },
+        "right": {
+          "value": 0.964212963,
+          "samples": 1080,
+          "feature": 0,
+          "threshold": 18.5,
+          "left": {
+            "value": 0.926209677,
+            "samples": 372,
+            "feature": 1,
+            "threshold": 0.853453997,
+            "left": {
+              "value": 0.855263158,
+              "samples": 133,
+              "feature": 2,
+              "threshold": 1.349134726,
+              "left": {
+                "value": 0.938095238,
+                "samples": 63
+              },
+              "right": {
+                "value": 0.780714286,
+                "samples": 70,
+                "feature": 2,
+                "threshold": 1.644558943,
+                "left": {
+                  "value": 0.825675676,
+                  "samples": 37
+                },
+                "right": {
+                  "value": 0.73030303,
+                  "samples": 33
+                }
+              }
+            },
+            "right": {
+              "value": 0.965690377,
+              "samples": 239,
+              "feature": 1,
+              "threshold": 1.184911703,
+              "left": {
+                "value": 0.936111111,
+                "samples": 108,
+                "feature": 2,
+                "threshold": 1.466921337,
+                "left": {
+                  "value": 0.978,
+                  "samples": 50
+                },
+                "right": {
+                  "value": 0.9,
+                  "samples": 58
+                }
+              },
+              "right": {
+                "value": 0.990076336,
+                "samples": 131,
+                "feature": 1,
+                "threshold": 1.537972666,
+                "left": {
+                  "value": 0.975925926,
+                  "samples": 54
+                },
+                "right": {
+                  "value": 1.0,
+                  "samples": 77
+                }
+              }
+            }
+          },
+          "right": {
+            "value": 0.984180791,
+            "samples": 708,
+            "feature": 1,
+            "threshold": 0.739239413,
+            "left": {
+              "value": 0.955759162,
+              "samples": 191,
+              "feature": 2,
+              "threshold": 1.834183927,
+              "left": {
+                "value": 0.97943038,
+                "samples": 158,
+                "feature": 0,
+                "threshold": 21.5,
+                "left": {
+                  "value": 0.958461538,
+                  "samples": 65,
+                  "feature": 2,
+                  "threshold": 1.168089059,
+                  "left": {
+                    "value": 0.9890625,
+                    "samples": 32
+                  },
+                  "right": {
+                    "value": 0.928787879,
+                    "samples": 33
+                  }
+                },
+                "right": {
+                  "value": 0.994086022,
+                  "samples": 93,
+                  "feature": 2,
+                  "threshold": 1.234561991,
+                  "left": {
+                    "value": 1.0,
+                    "samples": 43
+                  },
+                  "right": {
+                    "value": 0.989,
+                    "samples": 50
+                  }
+                }
+              },
+              "right": {
+                "value": 0.842424242,
+                "samples": 33
+              }
+            },
+            "right": {
+              "value": 0.994680851,
+              "samples": 517,
+              "feature": 1,
+              "threshold": 1.020819895,
+              "left": {
+                "value": 0.98680203,
+                "samples": 197,
+                "feature": 2,
+                "threshold": 1.842958358,
+                "left": {
+                  "value": 0.99375,
+                  "samples": 160,
+                  "feature": 2,
+                  "threshold": 1.507643326,
+                  "left": {
+                    "value": 0.99754902,
+                    "samples": 102
+                  },
+                  "right": {
+                    "value": 0.987068966,
+                    "samples": 58
+                  }
+                },
+                "right": {
+                  "value": 0.956756757,
+                  "samples": 37
+                }
+              },
+              "right": {
+                "value": 0.99953125,
+                "samples": 320,
+                "feature": 1,
+                "threshold": 1.090065179,
+                "left": {
+                  "value": 0.996052632,
+                  "samples": 38
+                },
+                "right": {
+                  "value": 1.0,
+                  "samples": 282
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

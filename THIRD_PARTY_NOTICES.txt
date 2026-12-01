@@ -1,0 +1,17 @@
+Pulse City native edition
+
+Godot Engine 4.7.2 (Compatibility Windows runtime): MIT
+https://godotengine.org/license/
+See Godot-LICENSE.txt. The executable includes Godot third-party components;
+complete engine notices: https://github.com/godotengine/godot/blob/4.7.2-stable/COPYRIGHT.txt
+
+Recognition runtime, models and dependencies:
+see recognition/THIRD_PARTY_NOTICES.txt and recognition/_internal/*dist-info.
+Vosk small-ru-0.22 and MediaPipe Tasks / Gesture Recognizer: Apache License 2.0.
+The 0.15 game uses voice and camera gestures; legacy image-classification
+source remains in the source archive, without its SqueezeNet model weights.
+Python / NumPy / Pillow / sounddevice / Vosk / MediaPipe / OpenCV / PyInstaller
+retain their upstream licenses in the recognition distribution.
+
+The game uses original procedural drawings and catalog data from this project.
+No Cities: Skylines or Spore art, code, music or brand assets are included.

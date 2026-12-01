@@ -1,0 +1,41 @@
+{
+  "description": "Ошибки, реально воспроизведённые во время разработки, и регрессионные проверки после исправления. Это журнал исправлений, а не результаты пользовательского тестирования.",
+  "bugs": [
+    {
+      "id": "SIM-001",
+      "title": "Две машины на красном ошибочно показывали 100% заторов",
+      "reproduction": "createGame({seed:13}); tick(game,90); inspect metrics.traffic and vehicles",
+      "observedBefore": "Две машины временно ожидали красный сигнал; metrics.traffic был 100, хотя дорога продолжала пропускать поездки.",
+      "expected": "Краткое штатное ожидание на светофоре не выглядит как полный транспортный коллапс.",
+      "fix": "Индекс заторов учитывает длительность непрерывной задержки свыше 1,5 секунды и нормирует её на минимум 8 машин.",
+      "verification": "Завершённые поездки и среднее время измеряются в тесте traffic is delivered to destinations and travel time is measured."
+    },
+    {
+      "id": "SIM-002",
+      "title": "Снос посторонней дороги мгновенно перемещал все автомобили к центрам клеток",
+      "reproduction": "createGame({seed:13}); tick(game,25.2); record vehicle positions; demolish(game,0,10)",
+      "observedBefore": "Автомобиль 15: (11,9.600000000000001) → (11,10); автомобиль 16: (9.799999999999997,10) → (10,10); автомобиль 17: (6.4,10) → (6,10), без продвижения времени.",
+      "expected": "Изменение далёкой дороги не меняет физическое положение машины.",
+      "fix": "При пересчёте сохраняется текущий участок и точная позиция. Если удалена дорога впереди, машина физически возвращается к предыдущему узлу.",
+      "verification": "deleting an unrelated road never teleports moving vehicles; a removed road ahead causes physical retreat, with a valid saveable replacement route"
+    },
+    {
+      "id": "SIM-003",
+      "title": "Перпендикулярная машина у перекрёстка блокировала выезд из него",
+      "reproduction": "createGame({scenario:'rush',seed:41}); setPredictor(game,predictTraffic); tick(game,180)",
+      "observedBefore": "Автомобиль 18 в (11,10), следующий узел (11,11), ждал около 172 секунд. Автомобиль 20 в (10.8,10), следующий узел (11,10), ждал около 172,1 секунды. Оба блокировали друг друга.",
+      "expected": "Машина внутри перекрёстка выезжает; ожидающий подход получает возможность продолжить после освобождения узла.",
+      "fix": "Препятствием считается машина строго впереди по направлению движения. Встречное направление сравнивается по нормализованному вектору, независимо от расстояния до центра клетки.",
+      "verification": "a car inside the intersection can leave past a perpendicular shoulder car; opposite directions remain separate logical lanes near cell centers; rush-hour traffic makes sustained progress over a full 180-second rollout"
+    },
+    {
+      "id": "SIM-004",
+      "title": "Строгая проверка таймеров ошибочно отклоняла корректное сохранение",
+      "reproduction": "createGame(); tick(game,34); deserializeGame(serializeGame(game)) после добавления проверки неотрицательных таймеров",
+      "observedBefore": "Внутренний _cityTimer становился −3.774758283725532e−15 из-за арифметики с плавающей точкой. Загрузка выдавала «Повреждено состояние симуляции». Тесты сохранения и проверки маршрутов упали: 35 passed, 2 failed.",
+      "expected": "Нормальная ошибка округления не повреждает корректное сохранение.",
+      "fix": "Периодические таймеры ограничиваются нулём после вычитания периода. Проверка файлов допускает погрешность до 1e−7 секунды.",
+      "verification": "save and load preserve deterministic continuation, including RNG and timers; save validation rejects malformed grids, routes and unsupported versions"
+    }
+  ]
+}
