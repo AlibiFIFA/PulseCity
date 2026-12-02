@@ -1,0 +1,456 @@
+{
+  "metadata": {
+    "id": "traffic-cart-v1",
+    "algorithm": "CART regression tree; split thresholds fitted from data",
+    "data_origin": "Synthetic simplified single-intersection queue simulation, not real traffic measurements or game rollouts",
+    "target": "min(queue_after_12_seconds / 20, 1)",
+    "prediction_kind": "normalized future queue index, not a calibrated congestion probability",
+    "horizon_seconds": 12,
+    "queue_scale": 20,
+    "feature_names": [
+      "queue",
+      "arrivalRate",
+      "capacity",
+      "meanWait",
+      "hour"
+    ],
+    "feature_units": {
+      "queue": "vehicles within the local junction",
+      "arrivalRate": "vehicles/second",
+      "capacity": "vehicles/second while green",
+      "meanWait": "seconds",
+      "hour": "game time 0..24"
+    },
+    "training_ranges": {
+      "queue": [
+        0,
+        24
+      ],
+      "arrivalRate": [
+        0.026,
+        2.73
+      ],
+      "capacity": [
+        0.65,
+        2.1
+      ],
+      "meanWait": [
+        0,
+        90
+      ],
+      "hour": [
+        0,
+        24
+      ]
+    },
+    "train_samples": 5760,
+    "validation_samples": 1440,
+    "test_samples": 1920,
+    "max_depth": 8,
+    "nodes": 233,
+    "test_mae": 0.092039,
+    "baseline_mae": 0.175521,
+    "test_accuracy": 0.882292,
+    "baseline_accuracy": 0.794792,
+    "limits": [
+      "Single aggregate queue, fixed 50% mean green service, stationary short-term arrivals",
+      "No geometry, pedestrian model, accidents or lane-changing in training",
+      "Game supplies a city-wide approximate arrival rate; local forecast is illustrative",
+      "No measured claim of reduced congestion in the actual game"
+    ]
+  },
+  "split": {
+    "unit": "independent scenario seed, no overlapping seeds",
+    "samples_per_seed": 48,
+    "train_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219
+    ],
+    "validation_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029
+    ],
+    "test_seeds": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039
+    ]
+  },
+  "selection": {
+    "metric": "validation MAE",
+    "candidates": [
+      {
+        "max_depth": 4,
+        "nodes": 31,
+        "validation_mae": 0.116586
+      },
+      {
+        "max_depth": 5,
+        "nodes": 63,
+        "validation_mae": 0.102167
+      },
+      {
+        "max_depth": 6,
+        "nodes": 117,
+        "validation_mae": 0.096403
+      },
+      {
+        "max_depth": 7,
+        "nodes": 181,
+        "validation_mae": 0.092193
+      },
+      {
+        "max_depth": 8,
+        "nodes": 233,
+        "validation_mae": 0.09086
+      }
+    ],
+    "selected_max_depth": 8,
+    "test_set_used_for_selection": false
+  },
+  "test": {
+    "mae": 0.092039,
+    "rmse": 0.129821,
+    "r2": 0.855377,
+    "congestion_threshold": 0.75,
+    "classification_accuracy": 0.882292,
+    "precision": 0.892247,
+    "recall": 0.82503,
+    "positive_count": 823,
+    "samples": 1920
+  },
+  "persistence_baseline": {
+    "rule": "current queue / 20, capped at 1",
+    "mae": 0.175521,
+    "rmse": 0.244422,
+    "r2": 0.487338,
+    "congestion_threshold": 0.75,
+    "classification_accuracy": 0.794792,
+    "precision": 0.787149,
+    "recall": 0.714459,
+    "positive_count": 823,
+    "samples": 1920
+  },
+  "constant_baseline": {
+    "rule": "mean training target",
+    "value": 0.599487847,
+    "mae": 0.300101,
+    "rmse": 0.341388,
+    "r2": -0.000105,
+    "congestion_threshold": 0.75,
+    "classification_accuracy": 0.571354,
+    "precision": 0.0,
+    "recall": 0.0,
+    "positive_count": 823,
+    "samples": 1920
+  },
+  "test_by_scenario": {
+    "low": {
+      "mae": 0.078968,
+      "rmse": 0.10405,
+      "r2": 0.897225,
+      "congestion_threshold": 0.75,
+      "classification_accuracy": 0.910937,
+      "precision": 0.834646,
+      "recall": 0.746479,
+      "positive_count": 142,
+      "samples": 640
+    },
+    "balanced": {
+      "mae": 0.097675,
+      "rmse": 0.131115,
+      "r2": 0.835655,
+      "congestion_threshold": 0.75,
+      "classification_accuracy": 0.879687,
+      "precision": 0.888412,
+      "recall": 0.802326,
+      "positive_count": 258,
+      "samples": 640
+    },
+    "overload": {
+      "mae": 0.099473,
+      "rmse": 0.150143,
+      "r2": 0.674058,
+      "congestion_threshold": 0.75,
+      "classification_accuracy": 0.85625,
+      "precision": 0.912718,
+      "recall": 0.865248,
+      "positive_count": 423,
+      "samples": 640
+    }
+  },
+  "reproduction": "python ai/train.py (Python standard library only; deterministic seeds)",
+  "fixtures": [
+    {
+      "features": {
+        "queue": 15,
+        "arrivalRate": 0.40300557034961676,
+        "capacity": 1.3002626759702665,
+        "meanWait": 24.666691070286078,
+        "hour": 20.03358610705774
+      },
+      "target": 0.7,
+      "prediction": 0.769117647
+    },
+    {
+      "features": {
+        "queue": 7,
+        "arrivalRate": 0.24980712955795306,
+        "capacity": 0.7475462982149693,
+        "meanWait": 16.274935507354932,
+        "hour": 21.87441998329267
+      },
+      "target": 0.2,
+      "prediction": 0.212790698
+    },
+    {
+      "features": {
+        "queue": 19,
+        "arrivalRate": 2.264004661794835,
+        "capacity": 1.9633022828786975,
+        "meanWait": 2.953461606046769,
+        "hour": 2.791698045687472
+      },
+      "target": 1.0,
+      "prediction": 1.0
+    },
+    {
+      "features": {
+        "queue": 19,
+        "arrivalRate": 0.13453730016683982,
+        "capacity": 1.611934214767738,
+        "meanWait": 15.667209036450457,
+        "hour": 13.575294747453114
+      },
+      "target": 0.6,
+      "prediction": 0.586507937
+    },
+    {
+      "features": {
+        "queue": 22,
+        "arrivalRate": 0.38386911328213996,
+        "capacity": 0.7686775970393467,
+        "meanWait": 28.436843822644565,
+        "hour": 7.378425594606498
+      },
+      "target": 1.0,
+      "prediction": 0.9935
+    },
+    {
+      "features": {
+        "queue": 1,
+        "arrivalRate": 0.6899817913811775,
+        "capacity": 0.6513038565458505,
+        "meanWait": 0.595757391821161,
+        "hour": 15.286075570750405
+      },
+      "target": 0.55,
+      "prediction": 0.333571429
+    },
+    {
+      "features": {
+        "queue": 9,
+        "arrivalRate": 0.15389709742299962,
+        "capacity": 0.8001901814557545,
+        "meanWait": 24.083511036274217,
+        "hour": 12.70453458318033
+      },
+      "target": 0.25,
+      "prediction": 0.282051282
+    },
+    {
+      "features": {
+        "queue": 21,
+        "arrivalRate": 0.7800030487795676,
+        "capacity": 1.6797262447549643,
+        "meanWait": 21.34949796968928,
+        "hour": 7.824411257792958
+      },
+      "target": 0.9,
+      "prediction": 0.987068966
+    }
+  ]
+}
